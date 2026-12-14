@@ -1,0 +1,4 @@
+model,true_positive,false_positive,true_negative,false_negative
+Random Forest,3262,5,3310,54
+XGBoost,3257,0,3315,59
+Logistic Regression,3239,4,3311,77

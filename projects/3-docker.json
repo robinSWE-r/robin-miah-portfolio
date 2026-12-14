@@ -1,0 +1,23 @@
+{
+  "id": "docker",
+  "stack": "Docker Compose · Flask · Redis",
+  "repo": "docker-visit-counter",
+  "en": {
+    "title": "Containerised visit counter",
+    "kind": "Independent project",
+    "intro": "Would a counter survive a container rebuild? I tested persistence and a database outage separately.",
+    "method": "I put the Flask app and Redis on a Compose network. Only the web service publishes a localhost port. The app runs as UID 10001, while Redis records changes in an append-only log on a named volume.",
+    "result": "Three requests produced 1, 2 and 3. After I recreated the containers, the next request returned 4. Stopping Redis produced the unavailable message. After recovery the app returned HTTP 200 and count 5.",
+    "flow": "Localhost → Gunicorn / Flask → Redis → Volume",
+    "limit": "This local lab has no HTTPS or Redis authentication. Persistence survived container recreation. Recovery from loss of the volume would require a separate backup."
+  },
+  "de": {
+    "title": "Besuchszähler mit Docker",
+    "kind": "Eigenes Projekt",
+    "intro": "Bleibt der Zähler nach dem Neuerstellen der Container erhalten? Ich testete Persistenz und Datenbankausfall getrennt.",
+    "method": "Flask und Redis laufen in einem Compose-Netzwerk. Nur der Webdienst gibt lokal einen Port frei. Die App läuft als UID 10001. Redis speichert Änderungen in einem Append-only-Protokoll auf einem benannten Volume.",
+    "result": "Drei Anfragen ergaben 1, 2 und 3. Nach dem Neuerstellen der Container folgte 4. Als ich Redis stoppte, erschien die Fehlermeldung. Nach dem Neustart lieferte die App HTTP 200 und den Stand 5.",
+    "flow": "Localhost → Gunicorn / Flask → Redis → Volume",
+    "limit": "Im lokalen Labor fehlen HTTPS und Redis-Authentifizierung. Die Daten blieben beim Neuerstellen erhalten. Nach Verlust des Volumes wäre eine separate Sicherung erforderlich."
+  }
+}

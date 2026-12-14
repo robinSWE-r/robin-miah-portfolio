@@ -1,0 +1,23 @@
+{
+  "id": "research",
+  "stack": "Python · Random Forest · SHAP",
+  "repo": "",
+  "en": {
+    "title": "IoT intrusion detection",
+    "kind": "Academic research",
+    "intro": "Two models made 59 errors each. Which one would I choose for a team investigating IoT alerts?",
+    "method": "One file contained 712,311 records, about 97.7% labelled as attacks. I matched the benign examples with a random sample of attacks. After cleaning, I trained on 26,520 rows and reserved 6,631 for evaluation.",
+    "result": "The panel below compares the same test rows. If missing an attack carries the higher cost, I would start with Random Forest. If review capacity is tight, I would investigate XGBoost’s lower false alarm count on a new sample.",
+    "flow": "CICIoT2023 → 39 features → 80/20 split → Three models → SHAP",
+    "limit": "A balanced sample and one random split cannot establish performance in a live network. I would test a natural class distribution and retrain without the dominant Number feature."
+  },
+  "de": {
+    "title": "Angriffserkennung im IoT",
+    "kind": "Forschung",
+    "intro": "Zwei Modelle machten jeweils 59 Fehler. Welches eignet sich für ein Team, das IoT-Alarme untersucht?",
+    "method": "Eine Datei enthielt 712.311 Einträge, rund 97,7 % davon als Angriff markiert. Zu den harmlosen Beispielen zog ich gleich viele Angriffe per Zufall. Nach der Bereinigung blieben 26.520 Zeilen für das Training und 6.631 für den Test.",
+    "result": "Der Vergleich nutzt dieselben Testdaten. Wenn übersehene Angriffe schwerer wiegen, würde ich mit Random Forest beginnen. Bei knappen Prüfkapazitäten würde ich die geringere Fehlalarmzahl von XGBoost an neuen Daten überprüfen.",
+    "flow": "CICIoT2023 → 39 Merkmale → 80/20-Aufteilung → Drei Modelle → SHAP",
+    "limit": "Eine ausgeglichene Stichprobe und eine einzige zufällige Aufteilung reichen für Aussagen über den Echtbetrieb nicht aus. Als Nächstes würde ich die natürliche Klassenverteilung testen und das Modell ohne das dominante Merkmal Number trainieren."
+  }
+}

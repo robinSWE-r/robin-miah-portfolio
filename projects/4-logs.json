@@ -1,0 +1,23 @@
+{
+  "id": "logs",
+  "stack": "TryHackMe · Splunk · Windows",
+  "repo": "",
+  "en": {
+    "title": "Investigating security alerts",
+    "kind": "Guided labs",
+    "intro": "What can an analyst conclude from a domain associated with a suspicious Windows file?",
+    "method": "In the guided Shadow Trace exercise, I examined a Windows executable and identified a domain linked to it. In separate Splunk labs I reviewed event logs and wrote incident notes.",
+    "result": "The file-to-domain association gave me a lead. To establish actual communication I would look for a matching timestamp and host in network records.",
+    "flow": "Observation → Context → Evidence → Open questions",
+    "limit": "The finding alone cannot confirm a connection or a compromise. These were guided exercises. I have omitted the challenge answers."
+  },
+  "de": {
+    "title": "Sicherheitsmeldungen prüfen",
+    "kind": "Geführte Übungen",
+    "intro": "Was lässt sich aus einer Domain ableiten, die mit einer verdächtigen Windows-Datei verknüpft ist?",
+    "method": "In der geführten Übung Shadow Trace untersuchte ich eine Windows-Datei und fand eine zugehörige Domain. In separaten Splunk-Übungen wertete ich Protokolle aus und verfasste Vorfallsnotizen.",
+    "result": "Die Verbindung zwischen Datei und Domain war ein Hinweis. Um eine tatsächliche Kommunikation zu belegen, würde ich in Netzwerkprotokollen nach demselben Zeitpunkt und Host suchen.",
+    "flow": "Beobachtung → Kontext → Belege → Offene Fragen",
+    "limit": "Der Hinweis allein belegt weder eine Verbindung noch eine Kompromittierung. Es waren geführte Übungen. Die Lösungen bleiben unveröffentlicht."
+  }
+}

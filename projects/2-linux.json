@@ -1,0 +1,23 @@
+{
+  "id": "linux",
+  "stack": "CentOS Stream · Nginx · SELinux",
+  "repo": "secure-linux-web-server",
+  "en": {
+    "title": "Securing a Linux web server",
+    "kind": "Independent lab",
+    "intro": "A healthy web server can still be unreachable. I tested what my local monitor could actually prove.",
+    "method": "In a CentOS Stream 10 VM, I kept SELinux enforcing and configured a redirect to HTTPS. I used an explicit trust file for the lab certificate. A systemd timer checks the local endpoint about once a minute and logs results to the journal.",
+    "result": "I tested configuration recovery from a backup and checked the service after restoration. The site files stay readable by Nginx while only the owner can change them.",
+    "flow": "Browser → firewalld → Nginx → HTTPS",
+    "limit": "The timer checks loopback. A passing result says nothing about reachability from a different host. I would pair it with an external check."
+  },
+  "de": {
+    "title": "Linux-Webserver absichern",
+    "kind": "Eigenes Laborprojekt",
+    "intro": "Ein laufender Server kann von außen unerreichbar sein. Was belegt die lokale Überwachung wirklich?",
+    "method": "In einer VM mit CentOS Stream 10 richtete ich bei aktivem SELinux eine HTTPS-Weiterleitung ein. Eine eigene Vertrauensdatei prüft das Laborzertifikat. Ein systemd-Timer prüft den lokalen Endpunkt etwa einmal pro Minute und schreibt Ergebnisse ins Journal.",
+    "result": "Ich testete die Wiederherstellung der Konfiguration aus einer Sicherung und prüfte anschließend den Dienst. Nginx kann die Dateien lesen, aber nicht ändern.",
+    "flow": "Browser → firewalld → Nginx → HTTPS",
+    "limit": "Der Timer prüft die Loopback-Adresse. Ob der Dienst von einem anderen Rechner erreichbar ist, müsste ein externer Test zeigen."
+  }
+}
