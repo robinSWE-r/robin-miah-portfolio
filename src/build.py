@@ -48,10 +48,10 @@ for de in (False,True):
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="alternate" hreflang="{t('de','en')}" href="{other}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
 <body id="top"><a class="skip" href="#main">{t('Skip to content','Zum Inhalt')}</a>
-<header><div class="wrap bar"><a class="logo" href="#top"><img src="robin-miah.png" width="46" height="46" alt="">Robin Miah</a>
-<nav id="links"><a href="#projects">{work}</a><a href="#research-data">{t("Lab","Labor")}</a><a href="#awards">{t("Achievements","Erfolge")}</a><a href="#experience">{about}</a><a href="#story">{story}</a><a class="mobile" href="#contact">{contact} ↗</a></nav>
+<header><div class="wrap bar"><a class="logo" href="#top" aria-label="Robin Miah">{logo}</a>
+<nav id="links"><a href="#about">{t("About","Über mich")}</a><a href="#projects">{work}</a><a href="#research-data">{t("Labs","Labore")}</a><a href="#awards">{t("Achievements","Erfolge")}</a><a href="#experience">{about}</a><a href="#contact">{t("Contact","Kontakt")}</a></nav>
 <div class="tools"><div class="lang"><a href="index.html" lang="en" aria-label="English">EN</a><a href="de.html" lang="de" aria-label="Deutsch">DE</a></div>
-<a class="button outline" href="#contact">{contact} {arrow}</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="{t('Menu','Menü')}">☰</button></div></div></header>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="{t('Menu','Menü')}">☰</button></div></div></header>
 '''
  footer=f'''<footer id="contact"><div class="wrap"><h2>{contact}<span>.</span></h2><p>{t('Hiring for a cybersecurity, security operations or IT support role in Germany? I’d love to hear about your team.','Sie suchen Verstärkung in der IT-Sicherheit, im Security Operations Center oder im IT-Support in Deutschland? Ich freue mich auf Ihre Nachricht.')}</p>
 <div class="mail"><a href="mailto:{email}">{email} {arrow}</a><button id="copy" hidden>{t('Copy email','E-Mail kopieren')}</button><output></output></div>
@@ -96,17 +96,28 @@ for de in (False,True):
   Path(filename).write_text(page+f'''<main class="wrap study" id="main"><a class="textlink" href="{home}#{key}">← {work}</a><small>{kind} · {stack}</small><h1>{name}</h1><p class="question">{content["intro"]}</p><div class="actions">{link}<button class="textlink print">{t("Print case study","Fallstudie drucken")}</button></div>
   <div class="flow">{flow}</div><h3>{t("How I approached it","Mein Vorgehen")}</h3><p>{content["method"]}</p><h3>{t("What I found","Ergebnis")}</h3><p>{content["result"]}</p>{extra}
   <h3>{t("Limits and next steps","Grenzen und nächste Schritte")}</h3><p>{content["limit"]}</p><a class="next" href="{nextproject["id"]}{suffix}">{t("Next","Weiter")} · {escape(nextproject[lang]["title"])} →</a></main>'''+footer.replace('href="#contact"',f'href="{home}#contact"'))
- chapters=[t('The hurricane lamp','Die Petroleumlampe'),t('Finishing school','Der Schulabschluss'),t('Choosing computer science','Die Entscheidung für Informatik'),t('A window into Germany','Ein Blick nach Deutschland'),t('My mother’s support','Die Hilfe meiner Mutter'),t('Research in Berlin','Forschung in Berlin'),t('What I owe her','Was ich ihr verdanke')]
- timeline=''.join(f'<details name="journey" {"open" if i==0 else ""}><summary><small>0{i+1}</small>{v}</summary>{paragraphs[i]}</details>' for i,v in enumerate(chapters))
  html=header+f'''<main id="main">
-<div class="hero"><div class="scene"><img src="lantern.png" fetchpriority="high" alt="{t('A hurricane lamp on a schoolbook between Abdullahpur and Berlin','Eine Petroleumlampe auf einem Schulbuch zwischen Abdullahpur und Berlin')}"><div id="embers"></div></div>
-<div class="wrap lead"><div class="intro"><div class="status"><b></b>{roles}<em></em>Berlin, {t('Germany','Deutschland')}</div>
-<h1>{t('From candlelight','Vom Kerzenlicht')}<br><i>{t('to cybersecurity.','zur IT-Sicherheit.')}</i></h1>
-<p>{t("I’m Robin Miah, a master’s student at BHT Berlin. I study how AI detects network threats and what analysts can learn from the alerts.","Ich bin Robin Miah, Masterstudent an der BHT Berlin. Ich untersuche, wie KI Bedrohungen im Netzwerk erkennt und was Sicherheitsteams aus den Meldungen lernen können.")}</p>
-<div class="actions"><a class="button primary" href="#projects">{t('Explore projects','Projekte ansehen')} <span>↓</span></a><a class="button outline" href="{cv}" download>{down} {download}</a></div>
-<div class="social"><a href="{gh}">GitHub {arrow}</a><a href="{li}">LinkedIn {arrow}</a><a href="https://tryhackme.com/p/R0Bin">TryHackMe {arrow}</a><a href="#story">{story} ↓</a></div></div></div>
-<button id="motion" aria-label="{t("Pause animation","Animation pausieren")}">Ⅱ</button></div>
-<div class="ribbon"><div class="wrap"><span>{t("Seeking roles in Germany","Jobsuche in Deutschland")}</span><b>Security Operations</b><b>{t("Junior IT Security","Junior IT-Sicherheit")}</b><b>IT Support</b><a href="#awards">{t("Exam prep","Prüfungsvorbereitung")} · CompTIA Security+ ↓</a></div></div>
+<section class="wrap" id="about">
+<div class="intro">
+<div><h1>Robin Miah – {t("Cybersecurity & IT","IT-Sicherheit & IT")}</h1>
+<p>{t("I’m a master’s student at BHT Berlin studying how AI detects threats in network traffic. I’m looking for a role in security operations, junior IT security or IT support in Germany.","Ich studiere im Master an der BHT Berlin und untersuche, wie KI Bedrohungen im Netzwerk erkennt. In Deutschland suche ich eine Einstiegsstelle im Bereich Security Operations, IT-Sicherheit oder IT-Support.")}</p>
+<h3>{t("Highlights","Schwerpunkte")}</h3>
+<ul><li><a href="research{suffix}">{t("IoT intrusion detection research · BHT Berlin","Angriffserkennung in IoT-Netzen · BHT Berlin")}</a></li>
+<li><a href="logs{suffix}#skills">{t("Top 1% on TryHackMe · 263 rooms completed","Top 1 % auf TryHackMe · 263 Übungen abgeschlossen")}</a></li>
+<li><a href="#awards">{t("Preparing for CompTIA Security+","Vorbereitung auf CompTIA Security+")}</a></li></ul>
+<h3>{t("Professional profiles","Berufliche Profile")}</h3>
+<div class="social"><a href="{li}">{arrow} LinkedIn</a><a href="{gh}">{arrow} GitHub</a><a href="https://tryhackme.com/p/R0Bin">{arrow} TryHackMe</a></div>
+<p class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Berlin, {t("Germany","Deutschland")} <span>{roles}</span></p>
+<div class="actions"><a class="button" download href="{cv}">{down}{download}</a><a class="button" href="mailto:{email}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 5 10 8 10-8"/></svg>{t("Email me","E-Mail")}</a></div></div>
+<div class="ring"><img src="robin-miah.png" width="1122" height="1402" fetchpriority="high" alt="Robin Miah"></div></div>
+<div class="switch" hidden><button aria-controls="story" aria-pressed="true">{story}</button><button aria-controls="current" aria-pressed="false">{t("Current focus","Aktueller Fokus")}</button></div>
+<article id="story"><h2>{t("From Abdullahpur to Berlin","Von Abdullahpur nach Berlin")}</h2>
+{paragraphs[0]}{paragraphs[1]}
+<details><summary>{t("Read the rest of my story","Meine Geschichte weiterlesen")}</summary><img src="lantern.png" loading="lazy" width="1536" height="1024" alt="{t('A hurricane lamp on a schoolbook between Abdullahpur and Berlin','Eine Petroleumlampe auf einem Schulbuch zwischen Abdullahpur und Berlin')}">{''.join(paragraphs[2:])}</details></article>
+<article id="current"><h2>{t("What I’m working on","Woran ich arbeite")}</h2>
+<p>{t("I’m preparing for the CompTIA Security+ exam. In my TryHackMe labs, I’ve used Splunk and Elastic to investigate alerts and Wireshark to inspect traffic.","Ich bereite mich auf CompTIA Security+ vor. In TryHackMe-Laboren habe ich mit Splunk und Elastic Alarme untersucht und mit Wireshark den Netzwerkverkehr analysiert.")} <a href="logs{suffix}#skills">{t("Explore the rooms","Übungen ansehen")} →</a></p>
+<p>{t("I’m also exploring cloud security and AI governance. In my interactive exercise, you decide which permissions a support agent needs to summarise tickets.","Ich beschäftige mich auch mit Cloud-Sicherheit und KI-Governance. In meiner interaktiven Übung entscheidest du, welche Rechte ein KI-Agent zum Zusammenfassen von Supporttickets braucht.")} <a href="#governance">{t("Try the exercise","Zur Übung")} →</a></p></article>
+</section>
 <section class="wrap" id="projects"><div class="heading"><h2>{t("Selected work","Projekte")}</h2><a class="textlink" href="{gh}">GitHub {arrow}</a></div>{cards}</section>
 <div class="lab"><div class="wrap jump"><a href="#research-data">{t("Model comparison","Modellvergleich")} ↓</a><a href="#lab">{t("Alert simulator","Alarmsimulator")} ↓</a><a href="#governance">{t("AI governance","KI-Governance")} ↓</a></div><section class="wrap profile" id="research-data"><div><small>{t("Research · Measured results","Forschung · Messwerte")}</small><h2>{t("Which errors <i>matter most?</i>","Welche Fehler <i>wiegen schwerer?</i>")}</h2><p>{t("Random Forest and XGBoost both scored 99.11% accuracy in my IoT study. One missed five fewer attacks. The other raised no false alarms. Choose a model to see the trade-off.","Random Forest und XGBoost erreichten in meiner IoT-Studie jeweils 99,11 % Genauigkeit. Ein Modell übersah fünf Angriffe weniger. Das andere löste keinen Fehlalarm aus. Vergleiche die Ergebnisse.")}</p><a class="textlink" href="research{suffix}">{t("Explore the SHAP plots","SHAP-Grafiken ansehen")} ↗</a></div>{model()}</section></div>
 <div class="lab"><section class="wrap profile" id="lab"><div><small>{t("Interactive lab · Synthetic data","Interaktives Labor · Beispieldaten")}</small>
@@ -137,6 +148,5 @@ for de in (False,True):
 <div class="tint"><section id="experience" class="wrap"><h2>{t("Experience & education","Beruf und Studium")}</h2><div class="profile"><aside><h3>{t('Technical skills','Technische Kenntnisse')}</h3><p>Python, SQL, Bash, Linux, Git, Docker, Nginx, Splunk, SHAP</p>
 <h3>{t('Currently learning','Aktuelle Lernfelder')}</h3><p>{t('Cloud security, governance, risk and compliance (GRC), AI governance and permissions for AI agents.','Cloud-Sicherheit, Governance, Risiko und Compliance (GRC), KI-Governance und Berechtigungen für KI-Agenten.')}</p>
 <h3>{t('Languages','Sprachen')}</h3><p>{t('German B1 · English C1 · Native Bengali','Deutsch B1 · Englisch C1 · Bengalisch als Muttersprache')}</p><a class="button outline" download href="{cv}">{down} {download} (PDF)</a></aside><div>{rows}</div></div></section></div>
-<section class="wrap profile" id="story"><div><img class="portrait" src="robin-miah.png" loading="lazy" alt="Robin Miah" width="1122" height="1402"><small>{story}</small><h2>{t("From Abdullahpur<br>to Berlin","Von Abdullahpur<br>nach Berlin")}<i>.</i></h2></div><article>{timeline}</article></section>
 </main>'''+footer
  Path(home).write_text(html)

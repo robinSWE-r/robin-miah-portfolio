@@ -10,7 +10,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
 for(const a of document.querySelectorAll('.lang a')){
  a.onclick=()=>{a.hash=location.hash};
 }
-const copy=document.querySelector('#copy'),out=document.querySelector('output');
+const copy=document.querySelector('#copy'),out=document.querySelector('.mail output');
 if(navigator.clipboard){
  copy.hidden=false;
  copy.onclick=async()=>{
@@ -80,17 +80,18 @@ if($('#scope')){
  }
  $('#governance').onchange=review;review()
 }
-if($('#motion')){
- const pref=matchMedia('(prefers-reduced-motion: reduce)');
- const scene=$('.scene'),motion=$('#motion');
- for(let i=0;i<32;i++){
-  const node=document.createElement('b');
-  node.style.cssText='left:'+(49+(i*29%42))+'%;top:'+(34+(i*13%27))+'%;animation-delay:-'+i*.73+'s;animation-duration:'+(3+i%6)+'s';
-  $('#embers').append(node)
+const switcher=$('.switch');
+if(switcher){
+ function showPanel(id){
+  for(const button of switcher.children){
+   const panel=document.getElementById(button.getAttribute('aria-controls'));
+   panel.hidden=panel.id!==id;
+   button.setAttribute('aria-pressed',String(!panel.hidden));
+  }
  }
- function pause(off){
- scene.classList.toggle('still',off);motion.textContent=off?'▶':'Ⅱ';
- motion.setAttribute('aria-label',off?t('Play motion','Animation starten'):t('Pause motion','Animation pausieren'))
- }
- pause(pref.matches);pref.onchange=()=>pause(pref.matches);motion.onclick=()=>pause(!scene.classList.contains('still'))
+ switcher.hidden=false;
+ for(const button of switcher.children)button.onclick=()=>showPanel(button.getAttribute('aria-controls'));
+ function syncPanel(){showPanel(location.hash==='#current'?'current':'story')}
+ syncPanel();
+ window.addEventListener('hashchange',syncPanel);
 }
