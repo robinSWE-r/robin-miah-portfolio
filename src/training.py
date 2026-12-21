@@ -1,7 +1,19 @@
-"""Selected public rooms from R0Bin's Completed tab, 14 December 2026."""
+"""Selected public rooms from R0Bin's Completed tab, 21 December 2026."""
 from html import escape
 
 groups = [
+    ('Incident investigation and evidence recovery','Vorfallanalyse und Datenrettung',
+     'I traced repeated SSH login attempts in Linux authentication logs, examined network traffic in Wireshark and recovered evidence from a damaged file.',
+     'Ich verfolgte wiederholte SSH-Anmeldeversuche in Linux-Authentifizierungsprotokollen, untersuchte Netzwerkverkehr mit Wireshark und stellte Beweismaterial aus einer beschädigten Datei wieder her.',
+     [('Footprints in the Snow','loganalysis-aoc2026-84rlodr7fx'),('Who Turned Out the Lights?','networktrafficanalysis-aoc2026-f9nsphgbrg'),('Unwrap the Evidence','digitalforensics-aoc2026-0hl4xr6ed8')]),
+    ('Web security and credential protection','Websicherheit und Schutz von Zugangsdaten',
+     'In a guided web lab, I examined how several weaknesses can combine. I also studied how infostealers target saved browser passwords and how to reduce exposure.',
+     'In einer angeleiteten Webübung untersuchte ich, wie mehrere Schwachstellen zusammenwirken. Außerdem lernte ich, wie Infostealer gespeicherte Browserpasswörter auslesen und wie sich das Risiko verringern lässt.',
+     [('Guided Pentest: Web','guidedpentestweb'),('The Pickpocket','malwareawareness-aoc2026-593d0b1e31')]),
+    ('Advent of Cyber 2026 side quests','Zusatzaufgaben im Advent of Cyber 2026',
+     'I practised solving a game puzzle and looking for clues in a video message.',
+     'Ich löste ein Spielrätsel und untersuchte eine Videobotschaft auf versteckte Hinweise.',
+     [('SQ1: The Unwinnable Game','sq1-the-unwinnable-game-se4d'),('SQ2: Box Office','sq2-box-office-4npjbgdt')]),
     ('Alert triage and SIEM', 'Alarmprüfung und SIEM',
      'I searched logs with SPL and compared the evidence behind alerts in Splunk and Elastic.',
      'Ich durchsuchte Protokolle mit SPL und verglich die Belege für Warnmeldungen in Splunk und Elastic.',

@@ -47,7 +47,7 @@ for de in [False,True]:
  head(t('Skills and languages','Kenntnisse und Sprachen'))
  line('Python, SQL, Bash, Git, Linux, Docker Compose, Nginx, Splunk, SHAP')
  c.linkURL('https://tryhackme.com/p/R0Bin',(42,y-3,550,y+11))
- line(t('TryHackMe  |  Top 1% in Dec 2026  |  263 rooms completed  |  tryhackme.com/p/R0Bin','TryHackMe  |  Top 1 % im Dez. 2026  |  263 Übungen abgeschlossen  |  tryhackme.com/p/R0Bin'),10,False,blue)
+ line(t('TryHackMe  |  Top 1% in Dec 2026  |  270 rooms completed  |  tryhackme.com/p/R0Bin','TryHackMe  |  Top 1 % im Dez. 2026  |  270 Übungen abgeschlossen  |  tryhackme.com/p/R0Bin'),10,False,blue)
  line(t('Currently preparing for the CompTIA Security+ exam.','Aktuell in Vorbereitung auf die Prüfung CompTIA Security+.'))
  line(t('Learning interests: cloud security, governance, risk and compliance (GRC), AI governance.','Aktuelle Lernfelder: Cloud-Sicherheit, Governance, Risiko und Compliance (GRC), KI-Governance.'))
  line(t('German B1  |  English C1  |  Bengali (native)','Deutsch B1  |  Englisch C1  |  Bengalisch (Muttersprache)'))
