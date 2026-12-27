@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux-SOC-Labor mit Wazuh und Python · Robin Miah</title><meta name="description" content="Warum erzeugten drei Dateiänderungen sechs Sicherheitsmeldungen? Ich habe jede Meldung bis zur Quelle zurückverfolgt und die tägliche Auswertung automatisiert."><meta property="og:title" content="Linux-SOC-Labor mit Wazuh und Python · Robin Miah"><meta property="og:description" content="Warum erzeugten drei Dateiänderungen sechs Sicherheitsmeldungen? Ich habe jede Meldung bis zur Quelle zurückverfolgt und die tägliche Auswertung automatisiert.">
+<link rel="alternate" hreflang="en" href="wazuh-soc-lab.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body id="top"><a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap bar"><a class="logo" href="de.html#top" aria-label="Robin Miah"><svg viewBox="0 0 78 36" width="70" height="34" aria-hidden="true"><path fill="currentColor" d="M1 34V2h19c16 0 17 18 5 22l9 10H23L10 18h10c5 0 5-8 0-8H9v24zm34 0V2h9l10 16L64 2h9v32h-9V17L54 32 44 17v17z"/></svg></a>
+<nav id="links"><a href="de.html#about">Über mich</a><a href="de.html#projects">Projekte</a><a href="de.html#research-data">Labore</a><a href="de.html#awards">Erfolge</a><a href="de.html#experience">Werdegang</a><a href="de.html#contact">Kontakt</a></nav>
+<div class="tools"><div class="lang"><a href="wazuh-soc-lab.html" lang="en" aria-label="English">EN</a><a href="wazuh-soc-lab-de.html" lang="de" aria-label="Deutsch">DE</a></div>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü">☰</button></div></div></header>
+<main class="wrap study" id="main"><a class="textlink" href="de.html#wazuh-soc-lab">← Projekte</a><small>Eigenes Projekt · Wazuh · OpenSearch · Linux · Python</small><h1>Linux-SOC-Labor mit Wazuh und Python</h1><p class="question">Warum erzeugten drei Dateiänderungen sechs Sicherheitsmeldungen? Ich habe jede Meldung bis zur Quelle zurückverfolgt und die tägliche Auswertung automatisiert.</p><div class="actions"><a class="button primary" href="https://github.com/robinSWE-r/wazuh-soc-lab">Auf GitHub ansehen <span aria-hidden="true">↗</span></a><a class="button outline" href="#trace-title">Meldungen vergleichen ↓</a><button class="textlink print">Fallstudie drucken</button></div>
+  <div class="flow"><b>Linux-Aktivität</b><span>→</span><b>Wazuh</b><span>→</span><b>OpenSearch</b><span>→</span><b>Python</b><span>→</span><b>Tägliche E-Mail</b></div><h3>Mein Vorgehen</h3><p>Mit Wazuh und OpenSearch auf Ubuntu habe ich einen Server mit CentOS Stream 10 überwacht. Ich erstellte fünf Erkennungsregeln und einen Monitor für wiederholte SSH-Fehlanmeldungen. Die Ergebnisse verglich ich mit Linux Audit und dem Systemjournal.</p><h3>Ergebnis</h3><p>Ich habe eine Testdatei im sudoers-Verzeichnis angelegt, bearbeitet und gelöscht. Bei jeder Aktion griffen eine Standardregel und meine eigene Regel. Mein Python-Skript gruppiert die Meldungen nach Quellindex und Dokument-ID. So zähle ich jedes Ereignis einmal und behalte beide Regeltreffer.</p><section class="panel soc-trace" aria-labelledby="trace-title">
+<small>Python-Demo · Synthetische Daten · UTC</small>
+<h3 id="trace-title">Sechs Meldungen, drei Dateiereignisse</h3>
+<p>Öffne ein Ereignis, um die beiden Regeltreffer zu vergleichen.</p>
+<details open>
+<summary><time>10:00</time><b>Datei erstellt</b><code>tee</code></summary>
+<div class="match"><span>Standardregel · Datei erstellt</span><b>Niedrig</b></div>
+<div class="match"><span>Eigene Regel · Sensibler Pfad geändert</span><b class="high">Hoch</b></div>
+<small>Gemeinsame Quelle <span>example-events / event-1</span></small>
+</details><details>
+<summary><time>10:01</time><b>Datei geändert</b><code>tee</code></summary>
+<div class="match"><span>Standardregel · Datei geändert</span><b>Mittel</b></div>
+<div class="match"><span>Eigene Regel · Sensibler Pfad geändert</span><b class="high">Hoch</b></div>
+<small>Gemeinsame Quelle <span>example-events / event-2</span></small>
+</details><details>
+<summary><time>10:02</time><b>Datei gelöscht</b><code>rm</code></summary>
+<div class="match"><span>Standardregel · Datei gelöscht</span><b>Mittel</b></div>
+<div class="match"><span>Eigene Regel · Sensibler Pfad geändert</span><b class="high">Hoch</b></div>
+<small>Gemeinsame Quelle <span>example-events / event-3</span></small>
+</details>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab#run-the-demo">Python-Demo lokal ausführen ↗</a>
+</section>
+<h3>Vom Alarm zur Untersuchung</h3>
+<p>In einem von fünf Fällen konnte ich einen SSH-Fehlversuch einer erfolgreichen Anmeldung elf Sekunden später zuordnen. Konto, Quelladresse, Port und Prozess-ID stimmten überein. Der Nutzer bestätigte den Dateitransfer. Ich schloss den Fall ab, ohne den Zugang zu sperren.</p>
+<p>Für Sicherheitsmeldungen, SSH-Anmeldungen, privilegierte Aktionen, Dateiänderungen und Schwachstellen habe ich fünf Dashboards erstellt. Die tägliche E-Mail fasst die Zahlen nach Schweregrad zusammen. Die Details bleiben auf meinem Mac.</p>
+<div class="social">
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/blob/main/cases.md">Fünf Fallberichte ↗</a>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/tree/main/dashboards">Dashboards ansehen ↗</a>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/blob/main/validation.md">Testergebnisse ↗</a>
+</div>
+  <h3>Grenzen und nächste Schritte</h3><p>Bei einer früheren Änderung wechselte der Hashwert der Datei, aber die Dateiüberwachung meldete den Vorgang nicht in Echtzeit. Nach einem Neustart des Agenten gelang der Test. Die Ursache bleibt offen. Beim nächsten Test würde ich nach jedem Schritt Hashwert, Audit-Protokoll und Wazuh-Ereignis abgleichen.</p><a class="next" href="research-de.html">Weiter · Angriffserkennung im IoT →</a></main><footer id="contact"><div class="wrap"><h2>Kontakt<span>.</span></h2><p>Sie suchen Verstärkung in der IT-Sicherheit, im Security Operations Center oder im IT-Support in Deutschland? Ich freue mich auf Ihre Nachricht.</p>
+<div class="mail"><a href="mailto:mdrobin.rrrr@gmail.com">mdrobin.rrrr@gmail.com <span aria-hidden="true">↗</span></a><button id="copy" hidden>E-Mail kopieren</button><output></output></div>
+<div class="bottom"><a href="https://www.linkedin.com/in/robin-miah-406278177/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/robinSWE-r">GitHub <span aria-hidden="true">↗</span></a><a download href="Robin-Miah-Lebenslauf.pdf">Lebenslauf ↓</a><a href="#top">Nach oben ↑</a></div></div></footer></body></html>

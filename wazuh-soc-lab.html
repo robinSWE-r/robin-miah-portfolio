@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux SOC lab with Wazuh and Python · Robin Miah</title><meta name="description" content="Why did three file changes produce six security findings? I traced each finding back to its source and automated the daily review."><meta property="og:title" content="Linux SOC lab with Wazuh and Python · Robin Miah"><meta property="og:description" content="Why did three file changes produce six security findings? I traced each finding back to its source and automated the daily review.">
+<link rel="alternate" hreflang="de" href="wazuh-soc-lab-de.html"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="index.html#top" aria-label="Robin Miah"><svg viewBox="0 0 78 36" width="70" height="34" aria-hidden="true"><path fill="currentColor" d="M1 34V2h19c16 0 17 18 5 22l9 10H23L10 18h10c5 0 5-8 0-8H9v24zm34 0V2h9l10 16L64 2h9v32h-9V17L54 32 44 17v17z"/></svg></a>
+<nav id="links"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#research-data">Labs</a><a href="index.html#awards">Achievements</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+<div class="tools"><div class="lang"><a href="wazuh-soc-lab.html" lang="en" aria-label="English">EN</a><a href="wazuh-soc-lab-de.html" lang="de" aria-label="Deutsch">DE</a></div>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></div></div></header>
+<main class="wrap study" id="main"><a class="textlink" href="index.html#wazuh-soc-lab">← Projects</a><small>Independent project · Wazuh · OpenSearch · Linux · Python</small><h1>Linux SOC lab with Wazuh and Python</h1><p class="question">Why did three file changes produce six security findings? I traced each finding back to its source and automated the daily review.</p><div class="actions"><a class="button primary" href="https://github.com/robinSWE-r/wazuh-soc-lab">View on GitHub <span aria-hidden="true">↗</span></a><a class="button outline" href="#trace-title">Compare findings ↓</a><button class="textlink print">Print case study</button></div>
+  <div class="flow"><b>Linux activity</b><span>→</span><b>Wazuh</b><span>→</span><b>OpenSearch</b><span>→</span><b>Python</b><span>→</span><b>Daily email</b></div><h3>How I approached it</h3><p>I ran Wazuh and OpenSearch on Ubuntu to monitor a CentOS Stream 10 server. I built five detection rules and a monitor for repeated SSH login failures, then checked the results against Linux Audit and the system journal.</p><h3>What I found</h3><p>I created, edited and deleted a test file in the sudoers directory. Each action triggered a built-in rule and my own rule. My Python script grouped the findings by source index and document ID, so I could count each event once and keep both rule matches.</p><section class="panel soc-trace" aria-labelledby="trace-title">
+<small>Python demo · Synthetic data · UTC</small>
+<h3 id="trace-title">Six findings, three file events</h3>
+<p>Open an event to compare the two rules that matched it.</p>
+<details open>
+<summary><time>10:00</time><b>File created</b><code>tee</code></summary>
+<div class="match"><span>Built-in rule · File created</span><b>Low</b></div>
+<div class="match"><span>Custom rule · Sensitive path changed</span><b class="high">High</b></div>
+<small>Shared source <span>example-events / event-1</span></small>
+</details><details>
+<summary><time>10:01</time><b>File modified</b><code>tee</code></summary>
+<div class="match"><span>Built-in rule · File modified</span><b>Medium</b></div>
+<div class="match"><span>Custom rule · Sensitive path changed</span><b class="high">High</b></div>
+<small>Shared source <span>example-events / event-2</span></small>
+</details><details>
+<summary><time>10:02</time><b>File deleted</b><code>rm</code></summary>
+<div class="match"><span>Built-in rule · File deleted</span><b>Medium</b></div>
+<div class="match"><span>Custom rule · Sensitive path changed</span><b class="high">High</b></div>
+<small>Shared source <span>example-events / event-3</span></small>
+</details>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab#run-the-demo">Run the Python demo locally ↗</a>
+</section>
+<h3>From alert to investigation</h3>
+<p>In one of five investigations, I linked a failed SSH login to a successful retry 11 seconds later. Both records shared the same account, source address, port and process ID. The operator confirmed a file transfer, so I closed the case without blocking access.</p>
+<p>I built five dashboards to review findings, SSH logins, privileged activity, file changes and vulnerabilities. My daily email reports counts by severity. The detailed findings stay on my Mac.</p>
+<div class="social">
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/blob/main/cases.md">Five case reports ↗</a>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/tree/main/dashboards">Explore the dashboards ↗</a>
+<a class="textlink" href="https://github.com/robinSWE-r/wazuh-soc-lab/blob/main/validation.md">Test results ↗</a>
+</div>
+  <h3>Limits and next steps</h3><p>An earlier edit changed the file hash but produced no real-time file integrity event. A retest succeeded after I restarted the agent. The cause remains open. I would repeat the test and compare the file hash, audit log and Wazuh event at each step.</p><a class="next" href="research.html">Next · IoT intrusion detection →</a></main><footer id="contact"><div class="wrap"><h2>Get in touch<span>.</span></h2><p>Hiring for a cybersecurity, security operations or IT support role in Germany? I’d love to hear about your team.</p>
+<div class="mail"><a href="mailto:mdrobin.rrrr@gmail.com">mdrobin.rrrr@gmail.com <span aria-hidden="true">↗</span></a><button id="copy" hidden>Copy email</button><output></output></div>
+<div class="bottom"><a href="https://www.linkedin.com/in/robin-miah-406278177/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/robinSWE-r">GitHub <span aria-hidden="true">↗</span></a><a download href="Robin-Miah-CV.pdf">Download CV ↓</a><a href="#top">Back to top ↑</a></div></div></footer></body></html>

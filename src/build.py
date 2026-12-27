@@ -1,4 +1,5 @@
 from training import room_list
+from soc import case_panel
 from pathlib import Path
 from html import escape
 import os
@@ -38,11 +39,11 @@ for de in (False,True):
  (t('2025 — expected 2027','2025 — voraussichtlich 2027'),"Information and Communication Engineering",t('Master’s degree in progress · Berliner Hochschule für Technik','Masterstudium · Berliner Hochschule für Technik')),
  ('2019 — 2023','Computer Science and Engineering',t('Bachelor’s · Green University of Bangladesh · GPA 3.67/4.00','Bachelor · Green University of Bangladesh · GPA 3,67/4,00')+'<br>Vice Chancellor’s Award · Dean’s Awards'),
  (t('Since Feb 2026','Seit Feb. 2026'),t('Kitchen porter · Michelberger, Berlin','Küchenhilfe · Michelberger, Berlin'),t('I coordinate daily tasks with the kitchen team during busy shifts.','Ich stimme die täglichen Aufgaben auch unter Zeitdruck mit dem Küchenteam ab.')),
- (t('Oct 2022 — Jun 2025','Okt. 2022 — Juni 2025'),t('Volunteer career coach · Imagine Foundation e.V.','Ehrenamtlicher Karrierecoach · Imagine Foundation e.V.'),t('I helped job seekers plan applications and explore career options.','Ich unterstützte Ratsuchende bei der Berufsorientierung und Bewerbung.'))]
+ ]
  rows=''.join(f'<div class="row"><small>{a}</small><div><h3>{b}</h3><p>{c}</p></div></div>' for a,b,c in edu)
  paragraphs=['<p>'+escape(p)+'</p>' for p in (storyDE if de else Path('story.md').read_text().strip().split('\n\n')[1:])]
  title='Robin Miah — '+t('Cybersecurity & IT in Berlin','IT-Sicherheit & IT in Berlin')
- desc=t('I’m a master’s student at BHT Berlin researching how AI detects network threats. I’m looking for cybersecurity and IT roles in Germany.','Ich studiere im Master an der BHT Berlin und erforsche, wie KI Bedrohungen im Netzwerk erkennt. Ich suche eine Stelle in der IT-Sicherheit oder im IT-Betrieb in Deutschland.')
+ desc=t('I investigate Linux security alerts with Wazuh, automate reviews in Python and research IoT intrusion detection at BHT Berlin.','Ich untersuche Linux-Sicherheitsmeldungen mit Wazuh, automatisiere Auswertungen mit Python und erforsche an der BHT Berlin die Angriffserkennung in IoT-Netzen.')
  header=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
@@ -78,6 +79,10 @@ for de in (False,True):
   cards+=f'''<a href="{filename}" class="entry" id="{key}"><small>{n+1:02} / {kind}</small><div><h3>{name}</h3><p>{content["intro"]}</p><div class="stack">{stack}</div></div><b aria-hidden="true">↗</b></a>'''
   page=header.replace('href="#','href="'+home+'#').replace(home+'#main','#main').replace('href="index.html"',f'href="{key}.html"').replace('href="de.html"',f'href="{key}-de.html"').replace('href="'+other+'"',f'href="{key}{t("-de","")}.html"').replace(title,name+' · Robin Miah').replace(desc,content['intro'])
   extra=''
+  if key=='wazuh-soc-lab':
+   url=f'{gh}/{repo}'
+   link=f'<a class="button primary" href="{url}">{t("View on GitHub","Auf GitHub ansehen")} {arrow}</a><a class="button outline" href="#trace-title">{t("Compare findings","Meldungen vergleichen")} ↓</a>'
+   extra=case_panel(de,url)
   if key=='research':
    extra=model()+f'''<h3>{t("What shaped the predictions?","Welche Merkmale waren wichtig?")}</h3><p>{t("I ran SHAP TreeExplainer on 500 randomly selected test observations. Number, the ACK flag and HTTPS stood out. These associations help explain model behaviour. They cannot establish why an attack happened.","Ich nutzte SHAP TreeExplainer für 500 zufällige Testbeispiele. Number, das ACK-Flag und HTTPS fielen besonders auf. Diese Zusammenhänge erklären Modellverhalten, belegen aber keine Ursache für einen Angriff.")}</p>
    <div class="plots"><a href="shap.png"><img alt="SHAP · Random Forest" src="shap.png">SHAP ↗</a><a href="importance.png"><img src="importance.png" alt="{t('Feature importance','Merkmalswichtigkeit')}">{t('Feature importance','Merkmalswichtigkeit')} ↗</a><a href="matrix.png"><img src="matrix.png" alt="{t('Confusion matrix','Konfusionsmatrix')}">{t('Confusion matrix','Konfusionsmatrix')} ↗</a></div>
@@ -100,9 +105,10 @@ for de in (False,True):
 <section class="wrap" id="about">
 <div class="intro">
 <div><h1>Robin Miah – {t("Cybersecurity & IT","IT-Sicherheit & IT")}</h1>
-<p>{t("I’m a master’s student at BHT Berlin studying how AI detects threats in network traffic. I’m looking for a role in security operations, junior IT security or IT support in Germany.","Ich studiere im Master an der BHT Berlin und untersuche, wie KI Bedrohungen im Netzwerk erkennt. In Deutschland suche ich eine Einstiegsstelle im Bereich Security Operations, IT-Sicherheit oder IT-Support.")}</p>
+<p>{t("I’m a master’s student at BHT Berlin. I investigate Linux security alerts with Wazuh and use Python to automate daily reviews. I’m looking for a role in security operations, junior IT security or IT support in Germany.","Ich studiere im Master an der BHT Berlin. Mit Wazuh untersuche ich Sicherheitsmeldungen von Linux-Systemen und mit Python automatisiere ich die tägliche Auswertung. Ich suche eine Einstiegsstelle in Deutschland im Bereich Security Operations, IT-Sicherheit oder IT-Support.")}</p>
 <h3>{t("Highlights","Schwerpunkte")}</h3>
-<ul><li><a href="research{suffix}">{t("IoT intrusion detection research · BHT Berlin","Angriffserkennung in IoT-Netzen · BHT Berlin")}</a></li>
+<ul><li><a href="wazuh-soc-lab{suffix}">{t("Linux SOC lab · Wazuh and Python","Linux-SOC-Labor · Wazuh und Python")}</a></li>
+<li><a href="research{suffix}">{t("IoT intrusion detection research · BHT Berlin","Angriffserkennung in IoT-Netzen · BHT Berlin")}</a></li>
 <li><a href="logs{suffix}#skills">{t("Top 1% on TryHackMe · 270 rooms completed","Top 1 % auf TryHackMe · 270 Übungen abgeschlossen")}</a></li>
 <li><a href="#awards">{t("Preparing for CompTIA Security+","Vorbereitung auf CompTIA Security+")}</a></li></ul>
 <h3>{t("Professional profiles","Berufliche Profile")}</h3>
@@ -115,6 +121,7 @@ for de in (False,True):
 {paragraphs[0]}{paragraphs[1]}
 <details><summary>{t("Read the rest of my story","Meine Geschichte weiterlesen")}</summary><img src="lantern.png" loading="lazy" width="1536" height="1024" alt="{t('A hurricane lamp on a schoolbook between Abdullahpur and Berlin','Eine Petroleumlampe auf einem Schulbuch zwischen Abdullahpur und Berlin')}">{''.join(paragraphs[2:])}</details></article>
 <article id="current"><h2>{t("What I’m working on","Woran ich arbeite")}</h2>
+<p>{t("In my SOC lab, I wrote a Python tool that connects Wazuh findings to the Linux events behind them.", "Für mein SOC-Labor habe ich ein Python-Tool entwickelt, das Wazuh-Meldungen den zugrunde liegenden Linux-Ereignissen zuordnet.")} <a href="wazuh-soc-lab{suffix}">{t("Explore the lab","Zum SOC-Labor")} →</a></p>
 <p>{t("I’m preparing for the CompTIA Security+ exam. In my TryHackMe labs, I’ve used Splunk and Elastic to investigate alerts and Wireshark to inspect traffic.","Ich bereite mich auf CompTIA Security+ vor. In TryHackMe-Laboren habe ich mit Splunk und Elastic Alarme untersucht und mit Wireshark den Netzwerkverkehr analysiert.")} <a href="logs{suffix}#skills">{t("Explore the rooms","Übungen ansehen")} →</a></p>
 <p>{t("I’m also exploring cloud security and AI governance. In my interactive exercise, you decide which permissions a support agent needs to summarise tickets.","Ich beschäftige mich auch mit Cloud-Sicherheit und KI-Governance. In meiner interaktiven Übung entscheidest du, welche Rechte ein KI-Agent zum Zusammenfassen von Supporttickets braucht.")} <a href="#governance">{t("Try the exercise","Zur Übung")} →</a></p></article>
 </section>
@@ -145,7 +152,7 @@ for de in (False,True):
 <div class="row"><small>Green University of Bangladesh</small><h3>Vice Chancellor’s Award</h3><p>{t("Awarded once during my bachelor’s degree.","Einmal im Bachelorstudium erhalten.")}</p><h3>Dean’s Awards</h3><p>{t("Twice recognised for academic performance. Final GPA 3.67/4.00.","Zweimal für Studienleistungen ausgezeichnet. Abschlussnote 3,67/4,00.")}</p></div>
 <div class="row"><small>BHT Berlin · 2026</small><h3>{t("Master’s colloquium B · Grade 1.3","Masterkolloquium B · Note 1,3")}</h3><p>AI-Based Intrusion Detection for IoT Networks</p><a class="textlink" href="BHT-{lang}.pdf" download>{t("Download brief","Kurzbericht herunterladen")} ↓ PDF</a></div>
 </div></section>
-<div class="tint"><section id="experience" class="wrap"><h2>{t("Experience & education","Beruf und Studium")}</h2><div class="profile"><aside><h3>{t('Technical skills','Technische Kenntnisse')}</h3><p>Python, SQL, Bash, Linux, Git, Docker, Nginx, Splunk, SHAP</p>
+<div class="tint"><section id="experience" class="wrap"><h2>{t("Experience & education","Beruf und Studium")}</h2><div class="profile"><aside><h3>{t('Technical skills','Technische Kenntnisse')}</h3><p>Wazuh, OpenSearch, Linux, Python, Bash, SQL, Git, Docker, Nginx, Splunk, Elastic, Wireshark, SHAP</p>
 <h3>{t('Currently learning','Aktuelle Lernfelder')}</h3><p>{t('Cloud security, governance, risk and compliance (GRC), AI governance and permissions for AI agents.','Cloud-Sicherheit, Governance, Risiko und Compliance (GRC), KI-Governance und Berechtigungen für KI-Agenten.')}</p>
 <h3>{t('Languages','Sprachen')}</h3><p>{t('German B1 · English C1 · Native Bengali','Deutsch B1 · Englisch C1 · Bengalisch als Muttersprache')}</p><a class="button outline" download href="{cv}">{down} {download} (PDF)</a></aside><div>{rows}</div></div></section></div>
 </main>'''+footer

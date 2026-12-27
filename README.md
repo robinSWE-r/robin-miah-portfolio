@@ -1,6 +1,6 @@
 # Robin Miah · Portfolio
 
-Cybersecurity portfolio in English and German. Explore my [IoT intrusion detection research](research.html), [Linux web server](linux.html), [Docker project](docker.html) and [security operations training](logs.html).
+Cybersecurity portfolio in English and German. Explore my [Linux SOC lab with Wazuh and Python](wazuh-soc-lab.html), [IoT intrusion detection research](research.html), [Linux web server](linux.html), [Docker project](docker.html) and [security operations training](logs.html).
 
 ![Hurricane lamp between Abdullahpur and Berlin](lantern.png)
 
@@ -21,10 +21,12 @@ The site is ready to serve from the root of `main` on GitHub Pages. Alternativel
 
 ## Updating evidence
 
+The SOC case study uses the synthetic [Python demo](https://github.com/robinSWE-r/wazuh-soc-lab#run-the-demo). The three expandable event rows in src/soc.py show the paired rule matches in automation/enriched.json.
+
 The original BHT plots are shap.png, importance.png and matrix.png. results.csv contains counts from chapters 6–8 of the summer 2026 project report. The research comparison in site.js uses the same counts, in TP, FP, TN, FN order. The threshold simulator uses a separate synthetic dataset. The ticket review is an illustrative permissions exercise. The Docker replay reflects the observations in the repository README.
 
 The TryHackMe profile snapshot is dated December 2026. The selected completed rooms and skills are stored in src/training.py. Update the dated summary in src/build.py and src/cv.py when you have newer evidence. Security+ is exam preparation. Once you earn the certification, update both sources before rebuilding. Edit story.md for the English timeline and storyDE in src/build.py for German. Keep the seven chapters aligned.
 
-The included PDFs are ready to use. To change them, run src/cv.py and src/brief.py using Python with reportlab, pillow and pypdfium2. These scripts render local inspection copies in /private/tmp on macOS. Run the package script again after PDF changes.
+The included PDFs are ready to use. To rebuild both CVs, run `python3 src/cv.py` with python-docx and LibreOffice installed. To rebuild the research briefs, run `python3 src/brief.py` with reportlab, pillow and pypdfium2. Check the PDFs and run the package script again after changes.
 
 For ZIP-based hosting, deploy the contents of robin-portfolio.zip. Review the contact address, CV details, image likeness and any publication requirements before publishing.

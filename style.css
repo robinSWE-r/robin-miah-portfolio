@@ -120,3 +120,20 @@ strong,.cells b{font-size:15px}
 .bottom a:last-child{margin-left:0}
 }
 @media print{header,footer,.actions,.next,.switch{display:none}.study{border:0;width:100%;padding:0}.panel{break-inside:avoid}}
+.soc-trace #trace-title{margin:0;scroll-margin-top:24px}
+.soc-trace small{margin:0 0 8px}
+.soc-trace time,.soc-trace code{font:inherit;font-weight:400;color:var(--muted)}
+.soc-trace summary b{color:var(--ink)}
+.soc-trace .match{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+.soc-trace .match:first-of-type{margin-top:12px}
+.soc-trace .match b{color:var(--accent);white-space:nowrap;flex:none}
+.soc-trace .match .high{color:#a03928}
+.soc-trace details small{margin:8px 0 0}
+.soc-trace>a{display:inline-block;margin-top:8px}
+.intro li:first-child a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+.intro h1,.study h1{text-wrap:balance}
+.soc-trace summary{gap:7px}
+.soc-trace summary code{display:none}
+.soc-trace details small{display:grid;gap:3px}
+}

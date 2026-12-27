@@ -1,0 +1,23 @@
+{
+  "id": "wazuh-soc-lab",
+  "stack": "Wazuh · OpenSearch · Linux · Python",
+  "repo": "wazuh-soc-lab",
+  "en": {
+    "title": "Linux SOC lab with Wazuh and Python",
+    "kind": "Independent project",
+    "intro": "Why did three file changes produce six security findings? I traced each finding back to its source and automated the daily review.",
+    "method": "I ran Wazuh and OpenSearch on Ubuntu to monitor a CentOS Stream 10 server. I built five detection rules and a monitor for repeated SSH login failures, then checked the results against Linux Audit and the system journal.",
+    "result": "I created, edited and deleted a test file in the sudoers directory. Each action triggered a built-in rule and my own rule. My Python script grouped the findings by source index and document ID, so I could count each event once and keep both rule matches.",
+    "flow": "Linux activity → Wazuh → OpenSearch → Python → Daily email",
+    "limit": "An earlier edit changed the file hash but produced no real-time file integrity event. A retest succeeded after I restarted the agent. The cause remains open. I would repeat the test and compare the file hash, audit log and Wazuh event at each step."
+  },
+  "de": {
+    "title": "Linux-SOC-Labor mit Wazuh und Python",
+    "kind": "Eigenes Projekt",
+    "intro": "Warum erzeugten drei Dateiänderungen sechs Sicherheitsmeldungen? Ich habe jede Meldung bis zur Quelle zurückverfolgt und die tägliche Auswertung automatisiert.",
+    "method": "Mit Wazuh und OpenSearch auf Ubuntu habe ich einen Server mit CentOS Stream 10 überwacht. Ich erstellte fünf Erkennungsregeln und einen Monitor für wiederholte SSH-Fehlanmeldungen. Die Ergebnisse verglich ich mit Linux Audit und dem Systemjournal.",
+    "result": "Ich habe eine Testdatei im sudoers-Verzeichnis angelegt, bearbeitet und gelöscht. Bei jeder Aktion griffen eine Standardregel und meine eigene Regel. Mein Python-Skript gruppiert die Meldungen nach Quellindex und Dokument-ID. So zähle ich jedes Ereignis einmal und behalte beide Regeltreffer.",
+    "flow": "Linux-Aktivität → Wazuh → OpenSearch → Python → Tägliche E-Mail",
+    "limit": "Bei einer früheren Änderung wechselte der Hashwert der Datei, aber die Dateiüberwachung meldete den Vorgang nicht in Echtzeit. Nach einem Neustart des Agenten gelang der Test. Die Ursache bleibt offen. Beim nächsten Test würde ich nach jedem Schritt Hashwert, Audit-Protokoll und Wazuh-Ereignis abgleichen."
+  }
+}
