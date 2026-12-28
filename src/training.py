@@ -1,7 +1,15 @@
-"""Selected public rooms from R0Bin's Completed tab, 21 December 2026."""
+"""Selected public rooms from R0Bin's Completed tab, 28 December 2026."""
 from html import escape
 
 groups = [
+    ('Network fundamentals and authorised testing','Netzwerkgrundlagen und autorisierte Tests',
+     'I reviewed how devices communicate, used Nmap to identify services in a lab and practised documenting findings within an agreed testing scope.',
+     'Ich vertiefte meine Kenntnisse zur Kommunikation zwischen Geräten, identifizierte im Labor Dienste mit Nmap und dokumentierte Befunde im vereinbarten Prüfrahmen.',
+     [('What is Networking?','whatisnetworking7qn'),('Casing the Joint','nmap-aoc2026-qd4d569xun'),('Battle Plan','offensivefundamentals-aoc2026-b9j7b9y7dh')]),
+    ('Detecting misuse of system tools','Missbrauch von Systemwerkzeugen erkennen',
+     'In Homemade, I investigated how an attacker used legitimate system tools to blend in with routine activity. This technique is known as living off the land.',
+     'In Homemade untersuchte ich, wie ein Angreifer legitime Systemwerkzeuge einsetzte, um in der alltäglichen Systemaktivität unauffällig zu bleiben. Diese Technik heißt Living off the Land.',
+     [('Homemade','livingofftheland-aoc2026-c6bd7rx4o6')]),
     ('Incident investigation and evidence recovery','Vorfallanalyse und Datenrettung',
      'I traced repeated SSH login attempts in Linux authentication logs, examined network traffic in Wireshark and recovered evidence from a damaged file.',
      'Ich verfolgte wiederholte SSH-Anmeldeversuche in Linux-Authentifizierungsprotokollen, untersuchte Netzwerkverkehr mit Wireshark und stellte Beweismaterial aus einer beschädigten Datei wieder her.',

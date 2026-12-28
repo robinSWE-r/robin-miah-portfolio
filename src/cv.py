@@ -211,7 +211,7 @@ def build(de, out):
     p=para('Skill')
     link(p,'TryHackMe','https://tryhackme.com/p/R0Bin')
     sep(p)
-    r(p,t('Top 1% with 270 rooms completed as of Dec 2026. Triaged alerts in Splunk and Elastic, analysed traffic in Wireshark and linked a suspicious Windows executable to a domain.','Top 1 % mit 270 abgeschlossenen Übungen (Dez. 2026). Alarme in Splunk und Elastic geprüft, Datenverkehr mit Wireshark analysiert und eine Domain zu einer verdächtigen Windows-Datei ermittelt.'))
+    r(p,t('Top 1% with 273 rooms completed as of Dec 2026. Triaged alerts in Splunk and Elastic, analysed traffic in Wireshark and linked a suspicious Windows executable to a domain.','Top 1 % mit 273 abgeschlossenen Übungen (Dez. 2026). Alarme in Splunk und Elastic geprüft, Datenverkehr mit Wireshark analysiert und eine Domain zu einer verdächtigen Windows-Datei ermittelt.'))
     skill('CompTIA Security+',t('Preparing for the exam','Prüfungsvorbereitung'))
     skill(t('Languages','Sprachen'),t('German B1, English C1, Bengali (native)','Deutsch B1, Englisch C1, Bengalisch (Muttersprache)'))
     heading(t('Work experience','Berufserfahrung'))

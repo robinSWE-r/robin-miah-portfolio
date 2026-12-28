@@ -94,7 +94,7 @@ for de in (False,True):
   if key=='logs':
    link=f'<a class="button primary" href="https://tryhackme.com/p/R0Bin">TryHackMe · R0Bin {arrow}</a>'
    extra=f'''<div id="skills" class="training"><small>TryHackMe · R0Bin · 12/2026</small><h3>{t("Skills from completed rooms","Praxis aus abgeschlossenen Übungen")}</h3>
-   <p>{t("I completed 270 rooms on TryHackMe. These selected exercises show what I practised in training environments.","Ich habe 270 Übungen auf TryHackMe abgeschlossen. Diese Auswahl zeigt, was ich in den Trainingsumgebungen geübt habe.")}</p>{room_list(de)}</div>'''
+   <p>{t("I completed 273 rooms on TryHackMe. These selected exercises show what I practised in training environments.","Ich habe 273 Übungen auf TryHackMe abgeschlossen. Diese Auswahl zeigt, was ich in den Trainingsumgebungen geübt habe.")}</p>{room_list(de)}</div>'''
   if key=='linux':
    extra=f'''<div class="panel"><small>{t("Two views of availability","Zwei Perspektiven auf Verfügbarkeit")}</small><h3>{t("What does a green check mean?","Was bedeutet ein grüner Status?")}</h3><details open><summary>systemd → localhost</summary><p>{t("A successful check confirms the local HTTPS response and certificate trust at that moment.","Eine erfolgreiche Prüfung belegt die lokale HTTPS-Antwort und das Zertifikatsvertrauen zu diesem Zeitpunkt.")}</p></details><details><summary>Browser → VM</summary><p>{t("The browser also depends on the network path and firewall. Local checks can pass while this path fails.","Der Browser ist zusätzlich auf Netzwerkpfad und Firewall angewiesen. Lokale Tests können trotzdem erfolgreich sein.")}</p></details></div>'''
   nextproject=catalog[(n+1)%len(catalog)]
@@ -109,7 +109,7 @@ for de in (False,True):
 <h3>{t("Highlights","Schwerpunkte")}</h3>
 <ul><li><a href="wazuh-soc-lab{suffix}">{t("Linux SOC lab · Wazuh and Python","Linux-SOC-Labor · Wazuh und Python")}</a></li>
 <li><a href="research{suffix}">{t("IoT intrusion detection research · BHT Berlin","Angriffserkennung in IoT-Netzen · BHT Berlin")}</a></li>
-<li><a href="logs{suffix}#skills">{t("Top 1% on TryHackMe · 270 rooms completed","Top 1 % auf TryHackMe · 270 Übungen abgeschlossen")}</a></li>
+<li><a href="logs{suffix}#skills">{t("Top 1% on TryHackMe · 273 rooms completed","Top 1 % auf TryHackMe · 273 Übungen abgeschlossen")}</a></li>
 <li><a href="#awards">{t("Preparing for CompTIA Security+","Vorbereitung auf CompTIA Security+")}</a></li></ul>
 <h3>{t("Professional profiles","Berufliche Profile")}</h3>
 <div class="social"><a href="{li}">{arrow} LinkedIn</a><a href="{gh}">{arrow} GitHub</a><a href="https://tryhackme.com/p/R0Bin">{arrow} TryHackMe</a></div>
@@ -145,7 +145,7 @@ for de in (False,True):
 <div class="row"><small>{t("Exam preparation in progress","Prüfungsvorbereitung läuft")}</small><h3>CompTIA Security+</h3><p>{t("I’m currently preparing for the exam.","Ich bereite mich derzeit auf die Prüfung vor.")}</p></div>
 <div class="row thm"><small>TryHackMe / R0Bin · {t("December 2026 snapshot","Stand Dezember 2026")}</small>
 <h3>{t("Top 1% ranking","Platzierung unter den besten 1 %")}</h3>
-<p>{t("Across 270 completed rooms, I practised investigating alerts in Splunk and Elastic, analysing traffic with Wireshark and checking suspicious files and emails.","In 270 abgeschlossenen Übungen untersuchte ich unter anderem Warnmeldungen in Splunk und Elastic, analysierte Netzwerkverkehr mit Wireshark und prüfte verdächtige Dateien und E-Mails.")}</p>
+<p>{t("Across 273 completed rooms, I practised investigating alerts in Splunk and Elastic, analysing traffic with Wireshark and checking suspicious files and emails.","In 273 abgeschlossenen Übungen untersuchte ich unter anderem Warnmeldungen in Splunk und Elastic, analysierte Netzwerkverkehr mit Wireshark und prüfte verdächtige Dateien und E-Mails.")}</p>
 <details><summary>{t("Skills and example rooms","Kenntnisse und Beispielübungen")}</summary>{room_list(de)}</details>
 <details><summary>{t("Highlights from 46 badges","Auswahl aus 46 Badges")}</summary><p>Phish Hunter · Wireshark · Malware Explorer · Linux Guardian · Windows Guardian · Defensive Toolsmith · SOC Apprentice</p></details>
 <div class="social"><a class="textlink" href="https://tryhackme.com/p/R0Bin">{t("View profile","Zum Profil")} ↗</a><a href="logs{suffix}">{t("Read the investigation","Zur Untersuchung")} →</a></div></div>
