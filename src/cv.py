@@ -201,8 +201,8 @@ def build(de, out):
         'Evaluated three models on 6,631 held-out CICIoT2023 records. Random Forest and XGBoost both reached 99.11% accuracy. Random Forest detected five more attacks and raised five more false alarms. Used SHAP to explain which features influenced predictions.',
         'Drei Modelle anhand von 6.631 Testfällen aus CICIoT2023 verglichen. Random Forest und XGBoost erreichten jeweils 99,11 % Genauigkeit. Random Forest erkannte fünf Angriffe mehr und löste fünf zusätzliche Fehlalarme aus. Den Einfluss einzelner Merkmale mit SHAP untersucht.'))
     heading(t('Education','Studium'))
-    entry('Information and Communication Engineering',t('M.Eng. in progress','M.Eng. (laufend)'),t('May 2025 – present','Seit Mai 2025'),True)
-    bodyline(t('Berliner Hochschule für Technik, Berlin  |  Expected graduation in June 2027','Berliner Hochschule für Technik, Berlin  |  Voraussichtlicher Abschluss im Juni 2027'))
+    entry('Information and Communication Engineering',t('M.Eng. in progress','M.Eng. (laufend)'),t('June 2025 – present','Seit Juni 2025'),True)
+    bodyline(t('Berliner Hochschule für Technik, Berlin','Berliner Hochschule für Technik, Berlin'))
     entry('Computer Science and Engineering','B.Sc.','2019 – 2023')
     bodyline(t('Green University of Bangladesh  |  GPA 3.67/4.00  |  Vice Chancellor’s Award and two Dean’s Awards','Green University of Bangladesh  |  GPA 3,67/4,00  |  Vice Chancellor’s Award und zweimal Dean’s Award'))
     heading(t('Skills and training','Kenntnisse und Weiterbildung'))

@@ -36,7 +36,7 @@ for de in (False,True):
  home=t('index.html','de.html')
  suffix=t('.html','-de.html')
  edu=[
- (t('2025 — expected 2027','2025 — voraussichtlich 2027'),"Information and Communication Engineering",t('Master’s degree in progress · Berliner Hochschule für Technik','Masterstudium · Berliner Hochschule für Technik')),
+ (t('Jun 2025 – present','Seit Juni 2025'),"Information and Communication Engineering",t('Master’s degree in progress · Berliner Hochschule für Technik','Masterstudium · Berliner Hochschule für Technik')),
  ('2019 — 2023','Computer Science and Engineering',t('Bachelor’s · Green University of Bangladesh · GPA 3.67/4.00','Bachelor · Green University of Bangladesh · GPA 3,67/4,00')+'<br>Vice Chancellor’s Award · Dean’s Awards'),
  (t('Since Feb 2026','Seit Feb. 2026'),t('Kitchen porter · Michelberger, Berlin','Küchenhilfe · Michelberger, Berlin'),t('I coordinate daily tasks with the kitchen team during busy shifts.','Ich stimme die täglichen Aufgaben auch unter Zeitdruck mit dem Küchenteam ab.')),
  ]
